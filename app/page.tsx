@@ -92,7 +92,7 @@ export default function HomePage() {
           </h2>
 
           <p className="text-lg text-[#5c3a21] max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-            Grab freshly baked Country Pies ready to warm up, stock your freezer with our R30 2-pack frozen pies, or pick up bulk pie boxes, Moja Pies, and Margherita pizzas.
+            Grab freshly baked Country Pies ready to warm up, stock your freezer with our 2-pack frozen pies, or pick up bulk pie boxes, Moja Pies, and Margherita pizzas.
           </p>
         </motion.div>
 

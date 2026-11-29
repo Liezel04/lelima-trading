@@ -4,8 +4,27 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { useLivePrices } from "@/lib/useLivePrices";
 
+type PieItem = {
+  name: string;
+  price: string;
+  tag: string;
+  category: string;
+  image: string;
+  desc: string;
+};
+
+// Featured bulk box shown centered above the individual pie grid
+const COUNTRY_PIE_BOX: PieItem = {
+  name: "Country Pie Box (12 Pies)",
+  price: "R238",
+  tag: "Bulk Box • 12 Pies",
+  category: "country",
+  image: "/Images/Country pie boxes.jpeg",
+  desc: "Box of 12 already-baked Country Pies. Mix and match any flavours from the R21 Country Pies range as long as it adds up to 12 pies (excludes R27 Deluxe Pies).",
+};
+
 // Default baked pie catalog (prices sync dynamically with Supabase via useLivePrices)
-const PIES = [
+const PIES: PieItem[] = [
   { name: "Pepper Steak Pie", price: "R21", tag: "The Country Pie Co.", category: "country", image: "/Images/country-pepper-steak.png", desc: "Real tender steak cubes in creamy pepper sauce inside golden flaky pastry." },
   { name: "Steak & Kidney Pie", price: "R21", tag: "The Country Pie Co.", category: "country", image: "/Images/country-steak-kidney.png", desc: "Traditional steak & kidney cubes slow-cooked in a rich savoury gravy." },
   { name: "Smokey Beef & Cheese Pie", price: "R21", tag: "The Country Pie Co.", category: "country", image: "/Images/country-smokey-beef-cheese.png", desc: "Beef pieces smoked with flavour mixed in a rich, creamy cheese sauce." },
@@ -23,10 +42,13 @@ const PIES = [
 
 export default function CountryPiesPage() {
   const [filter, setFilter] = useState("all");
-  const [zoomItem, setZoomItem] = useState<(typeof PIES)[number] | null>(null);
+  const [zoomItem, setZoomItem] = useState<PieItem | null>(null);
   const getPrice = useLivePrices("country");
 
   const visiblePies = PIES.filter((p) => filter === "all" || p.category === filter);
+  const singleCountryPrice = getPrice("Pepper Steak Pie", "R21");
+  const singleDeluxePrice = getPrice("Cheese Grillers", "R27");
+  const liveBoxPrice = getPrice(COUNTRY_PIE_BOX.name, COUNTRY_PIE_BOX.price);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
@@ -46,8 +68,8 @@ export default function CountryPiesPage() {
       <div className="flex flex-wrap justify-center gap-3 mb-10">
         {[
           { id: "all", label: "All Baked Pies" },
-          { id: "country", label: `Country Pies (${getPrice("Pepper Steak Pie", "R21")})` },
-          { id: "special", label: `Deluxe Pies (${getPrice("Cheese Grillers", "R27")})` },
+          { id: "country", label: `Country Pies (${singleCountryPrice})` },
+          { id: "special", label: `Deluxe Pies (${singleDeluxePrice})` },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -62,6 +84,52 @@ export default function CountryPiesPage() {
           </button>
         ))}
       </div>
+      {/* Centered Spotlight Card: Country Pie Box (12 Pies - Mix & Match) */}
+      {(filter === "all" || filter === "country") && (
+        <motion.article
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="max-w-4xl mx-auto mb-12 bg-[#fffdf9] rounded-3xl border-2 border-[#3b2316] shadow-xl hover:shadow-2xl hover:border-amber-600 transition overflow-hidden grid md:grid-cols-2"
+        >
+          <div
+            onClick={() => setZoomItem(COUNTRY_PIE_BOX)}
+            className="h-72 md:h-auto min-h-[280px] relative overflow-hidden bg-[#b57b45] border-b-2 md:border-b-0 md:border-r-2 border-[#3b2316] p-6 flex items-center justify-center cursor-zoom-in"
+          >
+            <span className="absolute top-3 left-3 z-10 bg-amber-600 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow">
+              Box of 12 • Mix &amp; Match
+            </span>
+            <img
+              src={COUNTRY_PIE_BOX.image}
+              alt={COUNTRY_PIE_BOX.name}
+              onError={(e) => {
+                const img = e.currentTarget;
+                if (img.src.endsWith(".jpeg")) img.src = img.src.replace(".jpeg", ".jpg");
+                else if (img.src.endsWith(".jpg")) img.src = img.src.replace(".jpg", ".png");
+              }}
+              className="max-h-64 w-auto object-contain rounded-xl drop-shadow-[0_14px_16px_rgba(24,17,13,0.45)] hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div className="p-6 sm:p-8 flex flex-col justify-center">
+            <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
+              <span className="text-xs font-extrabold text-amber-800 bg-amber-100 px-3.5 py-1 rounded-full">
+                {COUNTRY_PIE_BOX.tag}
+              </span>
+              <span style={{ fontFamily: "var(--font-fraunces)" }} className="text-3xl font-extrabold text-orange-700">
+                {liveBoxPrice}
+              </span>
+            </div>
+            <h2 style={{ fontFamily: "var(--font-fraunces)" }} className="text-2xl sm:text-3xl font-extrabold text-[#3b1306] mb-2">
+              {COUNTRY_PIE_BOX.name}
+            </h2>
+            <p className="text-[#5c3a21] text-base leading-relaxed">
+              Box of 12 already-baked Country Pies. Mix and match any flavours from the{" "}
+              <strong className="text-[#3b1306]">{singleCountryPrice} Country Pies</strong> range as long as it adds up to 12 pies{" "}
+              <span className="text-orange-800 font-semibold">(excludes {singleDeluxePrice} Deluxe Pies)</span>.
+            </p>
+          </div>
+        </motion.article>
+      )}
 
       {/* Product grid (switches to a centered 2-column layout when filtering Deluxe Pies) */}
       <div
@@ -130,6 +198,7 @@ export default function CountryPiesPage() {
                 onError={(e) => {
                   const img = e.currentTarget;
                   if (img.src.endsWith(".png")) img.src = img.src.replace(".png", ".jpeg");
+                  else if (img.src.endsWith(".jpeg")) img.src = img.src.replace(".jpeg", ".jpg");
                 }}
                 className="w-full max-h-[68vh] object-contain drop-shadow-[0_16px_20px_rgba(24,17,13,0.5)]"
               />

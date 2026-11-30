@@ -69,7 +69,7 @@ export default function ContactPage() {
             
             {/* Direct WhatsApp chat link */}
             <a
-              href={"https://wa.me" + "27766147037"}
+              href={"https://wa.me/" + "27766147037"}
               target="_blank"
               rel="noreferrer"
               className="block w-full text-center bg-[#15803d] hover:bg-[#166534] text-white font-extrabold text-xs sm:text-sm py-3 px-3 rounded-xl shadow transition"
@@ -82,7 +82,7 @@ export default function ContactPage() {
 
         {/* Storefront exterior photo linking to Google Maps directions */}
         <a
-          href={"https://google.com" + "?q=36+Jean+Roux+Street+Neserhof+Klerksdorp+Northwest"}
+          href={"https://google.com" + "?api=1&query=36+Jean+Roux+Street+Neserhof+Klerksdorp+Northwest"}
           target="_blank"
           rel="noreferrer"
           title="Click to open 36 Jean Roux Street, Neserhof, Klerksdorp, North West in Google Maps"

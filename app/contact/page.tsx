@@ -82,7 +82,7 @@ export default function ContactPage() {
 
         {/* Storefront exterior photo linking to Google Maps directions */}
         <a
-          href={"https://google.com" + "?api=1&query=36+Jean+Roux+Street+Neserhof+Klerksdorp+Northwest"}
+          href="https://maps.google.com/?q=36+Jean+Roux+Street+Neserhof+Klerksdorp+Northwest"
           target="_blank"
           rel="noreferrer"
           title="Click to open 36 Jean Roux Street, Neserhof, Klerksdorp, North West in Google Maps"

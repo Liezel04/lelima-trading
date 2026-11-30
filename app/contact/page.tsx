@@ -1,3 +1,5 @@
+"use client";
+
 export default function ContactPage() {
   return (
     <main className="contact-page max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-7">
@@ -64,26 +66,27 @@ export default function ContactPage() {
             >
               Call Shop / Work — 076 614 7037
             </a>
-
+            
             {/* Direct WhatsApp chat link */}
             <a
               href={"https://wa.me" + "27766147037"}
               target="_blank"
               rel="noreferrer"
-              className="block w-full text-center bg-[#15803d] hover:bg-[#166534] text-white font-extrabold text-sm py-3 px-3 rounded-xl shadow transition"
+              className="block w-full text-center bg-[#15803d] hover:bg-[#166534] text-white font-extrabold text-xs sm:text-sm py-3 px-3 rounded-xl shadow transition"
             >
-              WhatsApp Shop — 076 614 7037
+              WhatsApp Shop
+              <span className="block text-[11px] font-semibold opacity-90">076 614 7037</span>
             </a>
           </div>
         </div>
 
         {/* Storefront exterior photo linking to Google Maps directions */}
         <a
-          href="https://google.com"
+          href={"https://google.com" + "?q=36+Jean+Roux+Street+Neserhof+Klerksdorp+Northwest"}
           target="_blank"
           rel="noreferrer"
           title="Click to open 36 Jean Roux Street, Neserhof, Klerksdorp, North West in Google Maps"
-          className="group relative bg-[#18110d] rounded-3xl overflow-hidden shadow-lg border-2 border-amber-500/30 hover:border-amber-400 transition block min-h-[380px] md:min-h-[540px] cursor-pointer"
+          className="group relative bg-[#18110d] rounded-3xl overflow-hidden shadow-lg border-2 border-amber-500/30 hover:border-amber-400 transition block min-h-[540px] cursor-pointer"
         >
           <img
             src="/Images/shop-building.jpeg"
@@ -96,13 +99,13 @@ export default function ContactPage() {
             }}
           />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/35 flex flex-col justify-between p-5">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35 flex flex-col justify-between p-5">
             <div className="inline-flex items-center gap-2 self-start bg-[#18110d]/90 backdrop-blur-md text-amber-300 border border-amber-400/40 text-xs font-extrabold px-3.5 py-2 rounded-full shadow">
               36 Jean Roux St, Neserhof, Klerksdorp, Northwest
             </div>
 
             <p className="text-center text-xs sm:text-sm font-semibold text-amber-200/95 group-hover:text-amber-300 transition">
-               Click photo to view location 
+              Click photo to view location
             </p>
           </div>
         </a>

@@ -53,14 +53,14 @@ export default function ExtrasPage() {
           </div>
           <div className="p-6 flex-1 flex flex-col">
             <div className="flex justify-between items-center gap-2 mb-2">
-              <span className="text-xs font-extrabold text-rose-900 bg-rose-100 px-3 py-1 rounded-full">16cm Pizza</span>
+              <span className="text-xs font-extrabold text-rose-900 bg-rose-100 px-3 py-1 rounded-full">12 in a Pack • 16cm Pizza</span>
               <span style={{ fontFamily: "var(--font-fraunces)" }} className="text-2xl font-extrabold text-orange-700">{pizzaPrice}</span>
             </div>
             <h2 style={{ fontFamily: "var(--font-fraunces)" }} className="text-xl font-extrabold text-[#3b1306] mb-1.5">
               16cm Margherita Pizza
             </h2>
             <p className="text-[#5c3a21] text-base leading-relaxed">
-              Individually wrapped 16cm Margherita pizza — ready to heat up in minutes for a quick lunch or dinner.
+              Pack of 12 individually wrapped 16cm Margherita pizzas — ready to heat up in minutes for a quick lunch or dinner.
             </p>
           </div>
         </motion.article>

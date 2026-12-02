@@ -10,7 +10,7 @@ export default function ContactPage() {
             Call Us or Visit Our Shop
           </h1>
           <p className="text-sm sm:text-base text-amber-100/85 leading-relaxed">
-            Give us a call to check what&apos;s fresh out the oven, reserve bulk 12-pie boxes, or visit us directly at{" "}
+            Give us a call or visit us directly at{" "}
             <strong className="text-amber-300">36 Jean Roux Street, Neserhof, Klerksdorp, Northwest</strong>.
           </p>
           <div className="pt-1 text-xs sm:text-sm text-amber-200/90 font-semibold">
@@ -57,7 +57,7 @@ export default function ContactPage() {
               href="tel:0827531585"
               className="block w-full text-center bg-[#281c15] hover:bg-[#3b2316] text-amber-300 border border-amber-500/40 font-extrabold text-sm py-3 rounded-xl shadow transition"
             >
-              Call Leon — 082 753 1585
+              Call Leon — 082 753 1595
             </a>
 
             <a

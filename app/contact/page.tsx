@@ -13,7 +13,7 @@ export default function ContactPage() {
             Give us a call or visit us directly at{" "}
             <strong className="text-amber-300">36 Jean Roux Street, Neserhof, Klerksdorp, Northwest</strong>.
           </p>
-          <div className="pt-1 text-xs sm:text-sm text-amber-200/90 font-semibold">
+          <div className="pt-1 md:pt-8 text-xs sm:text-sm text-amber-200/90 font-semibold">
             <p>Mon – Fri: 08:00 – 17:45 • Sat: 08:30 – 14:00 • Sun: Closed</p>
           </div>
         </div>
@@ -54,7 +54,7 @@ export default function ContactPage() {
 
           <div className="space-y-2.5">
             <a
-              href="tel:0827531585"
+              href="tel:0827531595"
               className="block w-full text-center bg-[#281c15] hover:bg-[#3b2316] text-amber-300 border border-amber-500/40 font-extrabold text-sm py-3 rounded-xl shadow transition"
             >
               Call Leon — 082 753 1595

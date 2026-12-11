@@ -190,21 +190,21 @@ export default function ExtrasPage() {
           <div
             onClick={() =>
               setZoomImg({
-                src: "/Images/hot-buffalo-wings.png",
+                src: "/Images/hot-buffalo-wings.jpeg",
                 title: `Hot Buffalo Wings (1kg) — ${wingsPrice}`,
               })
             }
             className="h-72 relative overflow-hidden bg-[#b57b45] border-b-2 border-[#3b2316] p-3.5 flex items-center justify-center cursor-zoom-in"
           >
             <span className="absolute top-3 left-3 z-10 bg-[#2c1208] text-amber-100 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow">
-              1kg Pack • Crispy &amp; Spiced
+              1kg Pack • Raw &amp; Hot
             </span>
             <img
-              src="/Images/hot-buffalo-wings.png"
+              src="/Images/hot-buffalo-wings.jpeg"
               alt="Hot Buffalo Wings 1kg"
               onError={(e) => {
                 const img = e.currentTarget;
-                if (img.src.endsWith(".png")) img.src = "/Images/hot-buffalo-wings.jpg";
+                if (img.src.endsWith(".png")) img.src = "/Images/hot-buffalo-wings.jpeg";
                 else if (img.src.endsWith(".jpg")) img.src = "/Images/hot-buffalo-wings.jpeg";
               }}
               className="w-full h-full object-cover rounded-xl shadow cursor-zoom-in hover:scale-105 transition-transform duration-500"
@@ -219,7 +219,7 @@ export default function ExtrasPage() {
               Hot Buffalo Wings (1kg)
             </h2>
             <p className="text-[#5c3a21] text-base leading-relaxed">
-              Crispy golden spiced hot buffalo chicken wings in a generous 1kg pack — ready to heat up in the oven, air fryer, or pan.
+              Crispy golden spiced hot buffalo chicken wings in a generous 1kg pack — ready to cook in the oven, air fryer, or deep fryer.
             </p>
           </div>
         </motion.article>

@@ -12,6 +12,7 @@ export default function ExtrasPage() {
   const pizzaPrice = getPrice("16cm Margherita Pizza", "R20");
   const samosaPrice = getPrice("Savoury Beef Samosas", "Enquire in Store");
   const lolliesPrice = getPrice("Creamy Milk Lollies (20 Pack)", "R60");
+  const wingsPrice = getPrice("Hot Buffalo Wings (1kg)", "R66");
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
@@ -21,7 +22,7 @@ export default function ExtrasPage() {
           Snacks, Sweet Treats &amp; Quick Meals
         </span>
         <h1 style={{ fontFamily: "var(--font-fraunces)" }} className="text-4xl sm:text-5xl font-extrabold text-[#3b1306] mb-3">
-          Extras: Pizzas, Milk Lollies &amp; Samosas
+          Extras: Pizzas, Wings, Milk Lollies &amp; Samosas
         </h1>
         <p className="text-lg text-[#5c3a21]">
           Tap any picture to zoom in full-screen.
@@ -175,6 +176,50 @@ export default function ExtrasPage() {
             </h2>
             <p className="text-[#5c3a21] text-base leading-relaxed">
               Large 20cm x 4cm creamy frozen milk lollies — 20 lollies in a mixed flavour pack for {lolliesPrice}. Tap any photo above to view closer!
+            </p>
+          </div>
+        </motion.article>
+
+        {/* Hot Buffalo Wings 1kg card */}
+        <motion.article
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.24 }}
+          className="bg-[#fffdf9] rounded-3xl border-2 border-[#3b2316] shadow-lg hover:shadow-2xl hover:border-amber-600 hover:-translate-y-1.5 transition overflow-hidden flex flex-col"
+        >
+          <div
+            onClick={() =>
+              setZoomImg({
+                src: "/Images/hot-buffalo-wings.png",
+                title: `Hot Buffalo Wings (1kg) — ${wingsPrice}`,
+              })
+            }
+            className="h-72 relative overflow-hidden bg-[#b57b45] border-b-2 border-[#3b2316] p-3.5 flex items-center justify-center cursor-zoom-in"
+          >
+            <span className="absolute top-3 left-3 z-10 bg-[#2c1208] text-amber-100 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow">
+              1kg Pack • Crispy &amp; Spiced
+            </span>
+            <img
+              src="/Images/hot-buffalo-wings.png"
+              alt="Hot Buffalo Wings 1kg"
+              onError={(e) => {
+                const img = e.currentTarget;
+                if (img.src.endsWith(".png")) img.src = "/Images/hot-buffalo-wings.jpg";
+                else if (img.src.endsWith(".jpg")) img.src = "/Images/hot-buffalo-wings.jpeg";
+              }}
+              className="w-full h-full object-cover rounded-xl shadow cursor-zoom-in hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div className="p-6 flex-1 flex flex-col">
+            <div className="flex justify-between items-center gap-2 mb-2">
+              <span className="text-xs font-extrabold text-rose-900 bg-rose-100 px-3 py-1 rounded-full">1kg Value Pack</span>
+              <span style={{ fontFamily: "var(--font-fraunces)" }} className="text-2xl font-extrabold text-orange-700">{wingsPrice}</span>
+            </div>
+            <h2 style={{ fontFamily: "var(--font-fraunces)" }} className="text-xl font-extrabold text-[#3b1306] mb-1.5">
+              Hot Buffalo Wings (1kg)
+            </h2>
+            <p className="text-[#5c3a21] text-base leading-relaxed">
+              Crispy golden spiced hot buffalo chicken wings in a generous 1kg pack — ready to heat up in the oven, air fryer, or pan.
             </p>
           </div>
         </motion.article>
